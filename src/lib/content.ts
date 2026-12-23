@@ -1,11 +1,14 @@
+// next/image does not add basePath to string sources
+const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
 export const img = {
-  logo: "/images/logo-purefield-white.png",
-  puff: "/images/puff-2.png",
-  bowl: "/images/bowl-puffs.png",
-  superPuffs: "/images/super-puffs-chili.webp",
-  chefPuffs: "/images/chef-puffs-ketchup.webp",
-  blazePuffs: "/images/blaze-puffs-hot-cheese.webp",
-  roosties: "/images/roosties-chicken.webp",
+  logo: `${base}/images/logo-purefield-white.png`,
+  puff: `${base}/images/puff-2.png`,
+  bowl: `${base}/images/bowl-puffs.png`,
+  superPuffs: `${base}/images/super-puffs-chili.webp`,
+  chefPuffs: `${base}/images/chef-puffs-ketchup.webp`,
+  blazePuffs: `${base}/images/blaze-puffs-hot-cheese.webp`,
+  roosties: `${base}/images/roosties-chicken.webp`,
 } as const;
 
 export type Pack = { src: string; alt: string };

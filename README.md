@@ -7,6 +7,9 @@ npm run dev     # http://localhost:3000
 npm run build && npm start
 ```
 
+## Deploy
+Every push to `main` builds the static export and publishes it to GitHub Pages (`.github/workflows/deploy.yml`).
+
 ## Structure
 - `src/app/globals.css` — design-system tokens in `@theme` (colours, fonts, radii) + `.btn`, `.eyebrow`, `.year-outline`
 - `src/app/layout.tsx` — Oswald / Inter / Cairo via `next/font`, Lenis wrapper
