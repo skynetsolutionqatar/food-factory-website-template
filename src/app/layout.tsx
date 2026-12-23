@@ -24,7 +24,7 @@ const cairo = Cairo({
 export const metadata: Metadata = {
   title: "Purefield Food Factory · Every crunch has a story",
   description:
-    "Purefield Food Factory, made in Qatar. The story of Super Puffs, Chef Puffs, Blaze Puffs and Roosties, from a small factory in 2015 to Qatar's own snack maker.",
+    "Purefield Food Factory, made in Qatar. Meet Super Puffs, Chef Puffs, Blaze Puffs and Roosties: bold flavours with a crunch worth sharing.",
 };
 
 export const viewport: Viewport = {

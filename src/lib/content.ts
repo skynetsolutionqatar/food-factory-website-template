@@ -25,8 +25,8 @@ export const flavours = [
 ] as const;
 
 export const chapters = [
-  { id: "ch1", num: "01", label: "The start" },
-  { id: "ch2", num: "02", label: "Coming home" },
+  { id: "ch1", num: "01", label: "The idea" },
+  { id: "ch2", num: "02", label: "The crunch" },
   { id: "ch3", num: "03", label: "The factory" },
   { id: "ch4", num: "04", label: "The flavours" },
   { id: "ch5", num: "05", label: "Your turn" },
