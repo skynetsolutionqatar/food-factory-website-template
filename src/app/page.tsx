@@ -56,7 +56,7 @@ export default function Home() {
           yearClass="[--stroke:var(--color-white)]"
           title={["Made with care,", "pack after pack"]}
           fan={{ left: packs.chefPuffs, center: packs.blazePuffs, right: packs.superPuffs, bowl: true }}
-          decor={<Puff variant={1} className="right-[2%] top-[50px] w-[140px]" rotate={40} speed={-0.6} />}
+          decor={<Puff className="right-[2%] top-[50px] w-[140px]" rotate={40} speed={-0.6} />}
         >
           <p data-reveal className="m-0 max-w-[480px] text-[17px] leading-[28px] sm:text-[19px] sm:leading-[30px]">
             Every pack leaves our factory with the same promise:

@@ -1,7 +1,6 @@
 export const img = {
   logo: "/images/logo-purefield-white.png",
-  puff1: "/images/puff-1.png",
-  puff2: "/images/puff-2.png",
+  puff: "/images/puff-2.png",
   bowl: "/images/bowl-puffs.png",
   superPuffs: "/images/super-puffs-chili.webp",
   chefPuffs: "/images/chef-puffs-ketchup.webp",
@@ -31,3 +30,13 @@ export const chapters = [
   { id: "ch4", num: "04", label: "The flavours" },
   { id: "ch5", num: "05", label: "Your turn" },
 ] as const;
+
+/** Invented sample retailers; replace with the client's real stockists. */
+export const retailers = [
+  { id: "daily-basket", name: ["Daily", "Basket"], color: "text-brand-red" },
+  { id: "green-cart", name: ["Green", "Cart"], color: "text-leaf" },
+  { id: "corner-stop", name: ["Corner", "Stop"], color: "text-ketchup" },
+  { id: "star-mart", name: ["Star", "Mart"], color: "text-hot-cheese" },
+] as const;
+
+export type Retailer = (typeof retailers)[number];

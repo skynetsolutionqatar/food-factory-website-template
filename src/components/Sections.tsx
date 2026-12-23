@@ -2,7 +2,8 @@ import Image from "next/image";
 import type { ReactNode } from "react";
 import PackFan from "@/components/PackFan";
 import Puff from "@/components/Puff";
-import { chapters, flavours, img, packs, type Pack } from "@/lib/content";
+import RetailerLogo from "@/components/RetailerLogo";
+import { chapters, flavours, img, packs, retailers, type Pack } from "@/lib/content";
 
 /** A headline line that slides up from behind a mask. */
 function Line({ children, className = "" }: { children: ReactNode; className?: string }) {
@@ -21,10 +22,10 @@ function Line({ children, className = "" }: { children: ReactNode; className?: s
 export function Prologue() {
   return (
     <section id="top" data-prologue className="relative overflow-hidden bg-night pt-[76px] text-white">
-      <Puff variant={1} className="left-[4%] top-[140px] w-[130px]" rotate={-24} speed={-0.5} />
-      <Puff variant={2} className="right-[6%] top-[120px] w-[110px]" rotate={32} speed={-0.8} />
-      <Puff variant={1} className="right-[3%] top-[max(300px,calc(100svh-260px))] w-[150px]" rotate={160} speed={-0.35} />
-      <Puff variant={2} className="left-[6%] top-[max(340px,calc(100svh-190px))] w-[100px]" rotate={-80} speed={-0.6} />
+      <Puff className="left-[4%] top-[140px] w-[130px]" rotate={-24} speed={-0.5} />
+      <Puff className="right-[6%] top-[120px] w-[110px]" rotate={32} speed={-0.8} />
+      <Puff className="right-[3%] top-[max(300px,calc(100svh-260px))] w-[150px]" rotate={160} speed={-0.35} />
+      <Puff className="left-[6%] top-[max(340px,calc(100svh-190px))] w-[100px]" rotate={-80} speed={-0.6} />
 
       <div className="relative mx-auto flex max-w-[1240px] flex-col items-center gap-4 px-5 pb-14 pt-12 text-center sm:gap-5 sm:px-6 sm:pb-[72px] sm:pt-24">
         <span data-intro className="eyebrow text-cheese">Prologue · Made in Qatar</span>
@@ -172,8 +173,8 @@ export function Flavours() {
 export function Finale() {
   return (
     <section id="ch5" data-chapter className="relative overflow-hidden bg-white text-ink">
-      <Puff variant={2} className="left-[3%] top-[70px] w-[120px]" rotate={-20} speed={-0.5} />
-      <Puff variant={1} className="right-[4%] top-[120px] w-[130px]" rotate={60} speed={-0.8} />
+      <Puff className="left-[3%] top-[70px] w-[120px]" rotate={-20} speed={-0.5} />
+      <Puff className="right-[4%] top-[120px] w-[130px]" rotate={60} speed={-0.8} />
       <div className="relative mx-auto flex max-w-[1240px] flex-col items-center gap-8 px-5 py-16 text-center sm:gap-10 sm:px-6 sm:py-20 lg:py-28">
         <span data-reveal className="eyebrow text-brand-red">
           Chapter 05 · Your turn
@@ -187,13 +188,13 @@ export function Finale() {
         </p>
 
         <ul id="stores" className="m-0 grid w-full list-none grid-cols-2 gap-3 p-0 sm:gap-4 md:grid-cols-4">
-          {Array.from({ length: 4 }).map((_, i) => (
+          {retailers.map((r) => (
             <li
-              key={i}
+              key={r.id}
               data-tile
-              className="flex min-h-20 items-center justify-center rounded-card border-2 border-ink px-2 text-xs font-bold text-muted sm:min-h-24 sm:text-base"
+              className="flex min-h-20 items-center justify-center rounded-card border-2 border-ink px-2 sm:min-h-24"
             >
-              [RETAILER LOGO]
+              <RetailerLogo retailer={r} />
             </li>
           ))}
         </ul>

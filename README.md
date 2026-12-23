@@ -18,5 +18,6 @@ npm run build && npm start
 - `design-assets/` — full-size original artwork (not deployed)
 
 ## Still to fill in
-`[RETAILER LOGO]`, `[ADDRESS, QATAR]`, `[PHONE]`, `[EMAIL]`, `[@HANDLE]`, social links, and the Arabic page (`عربي` link).
+`[ADDRESS, QATAR]`, `[PHONE]`, `[EMAIL]`, `[@HANDLE]`, social links, and the Arabic page (`عربي` link).
+The retailer logos are invented samples (`retailers` in `src/lib/content.ts`); swap in the client's real stockists.
 The logo is a PNG cut out of a JPG — swap in the SVG for production.
