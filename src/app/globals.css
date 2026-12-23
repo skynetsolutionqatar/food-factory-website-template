@@ -1,0 +1,109 @@
+@import "tailwindcss";
+@import "lenis/dist/lenis.css";
+
+/* ------------------------------------------------------------------
+   Purefield Food Factory design system v0.1 — tokens
+   Core: Brand Red, Factory Ink, Mist, White
+   Flavour: Chili, Ketchup Blue, Cheese, Hot Cheese, Night Black
+   Type: Oswald (display, matches wordmark) · Inter (body) · Cairo (Arabic)
+   Spacing scale: 4 · 8 · 16 · 24 · 32 · 48 · 64 (Tailwind default 4px base)
+------------------------------------------------------------------- */
+@theme {
+  --color-brand-red: #ec1f26;
+  --color-brand-red-dark: #c8141b;
+  --color-ink: #222222;
+  --color-mist: #f8f9fb;
+  --color-white: #ffffff;
+
+  --color-chili: #ec1f26;
+  --color-ketchup: #0e5aa8;
+  --color-cheese: #fed501;
+  --color-cheese-light: #ffe14d;
+  --color-hot-cheese: #dd7627;
+  --color-night: #111111;
+
+  --color-body: #333333;
+  --color-muted: #555555;
+  --color-line: #333333;
+
+  --font-display: var(--font-oswald), "Oswald", sans-serif;
+  --font-sans: var(--font-inter), "Inter", system-ui, sans-serif;
+  --font-arabic: var(--font-cairo), "Cairo", sans-serif;
+
+  --radius-card: 16px;
+  --radius-quote: 20px;
+
+  --tracking-label: 0.2em;
+}
+
+html {
+  background: var(--color-night);
+  scroll-behavior: auto; /* Lenis owns scrolling */
+}
+
+body {
+  background: var(--color-night);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-cheese);
+  color: var(--color-ink);
+}
+
+@layer components {
+  /* Chapter eyebrow — Label 13/16, uppercase, wide tracking */
+  .eyebrow {
+    @apply text-[13px] leading-4 font-bold uppercase tracking-[var(--tracking-label)];
+  }
+
+  /* Outlined year numerals */
+  .year-outline {
+    @apply font-display font-bold leading-[0.85];
+    font-size: clamp(96px, 14vw, 200px);
+    color: transparent;
+    -webkit-text-stroke: 3px var(--stroke, var(--color-ink));
+  }
+
+  /* Pill button — 2px outline, min 48px tall, hover darkens */
+  .btn {
+    @apply inline-flex min-h-[52px] items-center justify-center rounded-full border-2 border-ink px-7 text-center text-[15px] font-bold uppercase tracking-[0.04em] no-underline transition-colors duration-200;
+  }
+  .btn-red {
+    @apply bg-brand-red text-white hover:bg-brand-red-dark;
+  }
+  .btn-white {
+    @apply bg-white text-ink hover:bg-mist;
+  }
+  .btn-cheese {
+    @apply bg-cheese text-ink hover:bg-cheese-light;
+  }
+
+  .pack-shadow {
+    filter: drop-shadow(0 26px 30px rgb(0 0 0 / 0.6));
+  }
+  .pack-glow {
+    filter: drop-shadow(0 26px 30px rgb(254 213 1 / 0.55));
+  }
+
+  .sunburst {
+    background: repeating-conic-gradient(
+      from 0deg at 50% 50%,
+      var(--color-cheese) 0deg 9deg,
+      var(--color-cheese-light) 9deg 18deg
+    );
+  }
+}
+
+/* Elements animated in by GSAP start hidden only when JS + motion are allowed */
+html.js-motion :is([data-reveal], [data-intro]) {
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.js-motion :is([data-reveal], [data-intro]) {
+    visibility: visible;
+  }
+}
